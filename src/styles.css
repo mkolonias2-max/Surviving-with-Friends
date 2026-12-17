@@ -1,0 +1,86 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,650;1,9..144,560&family=Outfit:wght@400;500;600&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #14110e;
+  --color-panel: #1c1814;
+  --color-ink: #f4efe6;
+  --color-muted: #a3988c;
+  --color-gold: #e7b15a;
+  --color-blood: #c4493a;
+  --color-line: #3a332c;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --radius: 0.75rem;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    overscroll-behavior: none;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: default;
+  }
+}
+
+.play-surface {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hint-fine {
+  display: none;
+}
+.hint-coarse {
+  display: block;
+}
+.touch-only {
+  display: flex;
+}
+.thumb-joy,
+.thumb-buy {
+  bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+.thumb-dash {
+  bottom: max(6.5rem, calc(env(safe-area-inset-bottom) + 5rem));
+}
+
+@media (pointer: fine) and (min-width: 48rem) {
+  .hint-fine {
+    display: block;
+  }
+  .hint-coarse {
+    display: none;
+  }
+  .touch-only {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shop-ready {
+    animation: shop-ready 1.4s ease-in-out infinite;
+  }
+  @keyframes shop-ready {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-gold) 0%, transparent);
+    }
+    50% {
+      box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-gold) 40%, transparent);
+    }
+  }
+}

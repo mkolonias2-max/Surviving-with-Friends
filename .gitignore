@@ -1,0 +1,24 @@
+node_modules
+dist
+dist-apk
+.output
+.nitro
+.tanstack
+.vercel
+.env
+.env.*
+!.env.example
+*.log
+screenshots
+artifacts
+.grok
+AGENTS.md
+.node_modules.lock
+.DS_Store
+
+# Android build output
+android/.gradle
+android/app/build
+android/local.properties
+apk
+*.apk
